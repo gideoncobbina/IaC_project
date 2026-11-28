@@ -5,17 +5,17 @@ resource "aws_lb" "web" {
   subnets            = data.aws_subnets.default.ids
   security_groups    = [aws_security_group.alb.id]
 }
- 
+
 resource "aws_lb_target_group" "web" {
   name     = "${var.group_name}-tg"
   port     = var.container_port
   protocol = "HTTP"
   vpc_id   = data.aws_vpc.default.id
- 
+
   # MUST be "ip" for Fargate. "instance" is the default and it
   # fails in a way that looks like a health check problem.
   target_type = "ip"
- 
+
   health_check {
     path                = "/health"
     matcher             = "200"
@@ -25,12 +25,12 @@ resource "aws_lb_target_group" "web" {
     unhealthy_threshold = 3
   }
 }
- 
+
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.web.arn
   port              = 80
   protocol          = "HTTP"
- 
+
   default_action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.web.arn

@@ -2,7 +2,7 @@
 data "aws_vpc" "default" {
   default = true
 }
- 
+
 # "every subnet in that VPC"
 data "aws_subnets" "default" {
   filter {
