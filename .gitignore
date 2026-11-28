@@ -1,0 +1,6 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+# actually, DO commit this one - see below
+*.tfvars
+#example.tfvars
